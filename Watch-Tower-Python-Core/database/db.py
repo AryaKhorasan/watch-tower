@@ -1,7 +1,7 @@
-"""MongoDB persistence layer.
+"""
+MongoDB persistence layer.
 
-Python owns writes (collector + notifier state), Laravel owns reads (public
-API).  The document shape written here is the contract consumed by
+Python owns writes (collector + notifier state), Laravel owns reads (public API).  The document shape written here is the contract consumed by
 ``Watch-Tower-Laravel-Core``.
 
 Collections
