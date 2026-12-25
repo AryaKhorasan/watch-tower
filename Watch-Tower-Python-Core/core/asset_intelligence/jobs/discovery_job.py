@@ -117,10 +117,16 @@ class DiscoveryJobRunner:
         self.db[DISCOVERY_SOURCES].update_one(
             {"provider": provider_name},
             {
-                "$setOnInsert": {"provider": provider_name, "success_count": 0, "failure_count": 0},
-                "$set": {"last_success_at" if error is None else "last_failure_at": now,
-                         "last_error": error},
-                "$inc": {"success_count" if error is None else "failure_count": 1},
+                "$setOnInsert": {
+                    "provider": provider_name,
+                },
+                "$set": {
+                    "last_success_at" if error is None else "last_failure_at": now,
+                    "last_error": error,
+                },
+                "$inc": {
+                    "success_count" if error is None else "failure_count": 1,
+                },
             },
             upsert=True,
         )
