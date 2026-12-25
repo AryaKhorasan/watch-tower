@@ -51,22 +51,41 @@ def excluded(host: str, exclusions: list[tuple[str, bool]]) -> bool:
 
 def scope_roots(program: dict) -> tuple[set[str], list[tuple[str, bool]]]:
     exclusions = []
+
     for entry in program.get('outScopes') or []:
         if not isinstance(entry, str):
-            raise DiscoveryScopeError('unparseable out-of-scope entry')
+            log.warning("Ignoring non-string out-of-scope entry")
+            continue
+
         entry = entry.strip()
         wildcard = entry.startswith('*.')
+
         domain = hostname(entry[2:] if wildcard else entry)
+
         if not domain:
-            raise DiscoveryScopeError(f'unparseable out-of-scope entry: {entry!r}')
+            # HackerOne may include categories or descriptive labels
+            # such as "Other" in its scope data.
+            log.debug("Ignoring non-domain out-of-scope entry: %r", entry)
+            continue
+
         exclusions.append((domain, wildcard))
 
     roots = set()
+
     for scope in program.get('scopes') or []:
-        if isinstance(scope, str) and scope.strip().startswith('*.'):
-            root = hostname(scope.strip()[2:], allow_url=False)
-            if root and not excluded(root, exclusions):
-                roots.add(root)
+        if not isinstance(scope, str):
+            continue
+
+        scope = scope.strip()
+
+        if not scope.startswith('*.'):
+            continue
+
+        root = hostname(scope[2:], allow_url=False)
+
+        if root and not excluded(root, exclusions):
+            roots.add(root)
+
     return roots, exclusions
 
 

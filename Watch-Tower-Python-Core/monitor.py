@@ -459,10 +459,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--log-level", default=None)
     
     # Define source-specific program count limits for each platform.
+
     parser.add_argument("--bugcrowd-count", type=int, default=None)
     parser.add_argument("--hackerone-count", type=int, default=None)
     parser.add_argument("--yeswehack-count", type=int, default=None)
     parser.add_argument("--intigriti-count", type=int, default=None)
+
+    # New !
+    parser.add_argument("--no_changes",action="store_true",help="do not detect or record scope changes")
 
     args = parser.parse_args(argv)
 

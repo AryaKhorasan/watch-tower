@@ -25,6 +25,10 @@ services:
       context: ./Watch-Tower-Laravel-Core
     container_name: watch-tower-api
     restart: unless-stopped
+    
+    volumes:
+      - ./Watch-Tower-Laravel-Core:/var/www/html
+      - api-vendor:/var/www/html/vendor
     depends_on:
       mongo:
         condition: service_healthy
@@ -132,3 +136,4 @@ services:
 
 volumes:
   mongo-data:
+  api-vendor:
